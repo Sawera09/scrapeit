@@ -1,0 +1,12 @@
+const express = require('express');
+const router = express.Router();
+const { signup, login, verifyOtp, getUserProfile, updateProfile ,getAllUsers,testEmail } = require('../controllers/usersController');
+const authMiddleware = require('../middleware/authMiddleware');
+router.get('/test-email', testEmail);
+router.post('/signup', signup);
+router.post('/login', login);
+router.get('/all', getAllUsers);
+router.get('/:id', authMiddleware, getUserProfile);
+router.put('/:id', authMiddleware, updateProfile);
+router.post('/verify-otp', verifyOtp);
+module.exports = router;
